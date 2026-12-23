@@ -34,5 +34,10 @@
     <!-- Databases in containers, used by the rs-webapi-tests template. -->
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.16.0" />
     <PackageVersion Include="Testcontainers.MsSql" Version="4.16.0" />
+    <!-- Test databases are created over a connection, so a long-lived container works too. -->
+    <PackageVersion Include="Npgsql" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="8.0.0" />
+    <!-- Pulled in by Microsoft.Data.SqlClient. Pinned past CVE-2026-128145; drop when SqlClient ships a fixed version. -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 </Project>

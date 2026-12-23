@@ -1,8 +1,9 @@
-using System.Data.Common;
 #if (postgres)
+using Npgsql;
 using Testcontainers.PostgreSql;
 #endif
 #if (mssql)
+using Microsoft.Data.SqlClient;
 using Testcontainers.MsSql;
 #endif
 
@@ -13,12 +14,13 @@ internal static class DatabaseSetup
 {
 #if (postgres)
     private const string Image = "postgres:18.1-alpine";
-    private static PostgreSqlContainer container = null!;
+    private static PostgreSqlContainer? container;
 #endif
 #if (mssql)
     private const string Image = "mcr.microsoft.com/mssql/server:2025-latest";
-    private static MsSqlContainer container = null!;
+    private static MsSqlContainer? container;
 #endif
+    private static string rootConnectionString = null!;
 
     [Before(Assembly)]
     public static async Task StartAsync()
@@ -38,35 +40,44 @@ internal static class DatabaseSetup
 #endif
 
         await container.StartAsync();
+        rootConnectionString = container.GetConnectionString();
     }
 
     [After(Assembly)]
     public static async Task StopAsync()
     {
-        await container.DisposeAsync();
+        if (container is { })
+        {
+            await container.DisposeAsync();
+        }
     }
 
-    /// <summary>Creates an empty database and returns its connection string.</summary>
+    /// <summary>
+    /// Creates an empty database and returns its connection string.
+    /// Over a connection, never through the container's shell, so a container the tests did not start works too.
+    /// </summary>
     public static async Task<string> CreateDatabaseAsync()
     {
         var name = $"test_{Guid.NewGuid():N}";
 #if (postgres)
-        var created = await container.ExecScriptAsync($"CREATE DATABASE \"{name}\"");
+        await using var connection = new NpgsqlConnection(rootConnectionString);
+        await connection.OpenAsync();
+#pragma warning disable CA2100 // The name is a generated GUID, never input.
+        await using var command = new NpgsqlCommand($"CREATE DATABASE \"{name}\"", connection);
+#pragma warning restore CA2100
+        await command.ExecuteNonQueryAsync();
+
+        return new NpgsqlConnectionStringBuilder(rootConnectionString) { Database = name }.ConnectionString;
 #endif
 #if (mssql)
-        var created = await container.ExecScriptAsync($"CREATE DATABASE [{name}]");
+        await using var connection = new SqlConnection(rootConnectionString);
+        await connection.OpenAsync();
+#pragma warning disable CA2100 // The name is a generated GUID, never input.
+        await using var command = new SqlCommand($"CREATE DATABASE [{name}]", connection);
+#pragma warning restore CA2100
+        await command.ExecuteNonQueryAsync();
+
+        return new SqlConnectionStringBuilder(rootConnectionString) { InitialCatalog = name }.ConnectionString;
 #endif
-        if (created.ExitCode != 0)
-        {
-            throw new InvalidOperationException($"Could not create database {name}: {created.Stderr}");
-        }
-
-        var connectionString = new DbConnectionStringBuilder
-        {
-            ConnectionString = container.GetConnectionString(),
-            ["Database"] = name,
-        };
-
-        return connectionString.ConnectionString;
     }
 }

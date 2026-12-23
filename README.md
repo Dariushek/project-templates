@@ -69,7 +69,7 @@ dotnet sln add tests/Shop.Api.Tests --include-references false
 | `--database` | `postgres` | `postgres` or `mssql` |
 | `--connectionString` | `Default` | Name of the connection string the app reads |
 
-It ships no test. Derive test classes from `ApiFixture`, override `PrepareDatabaseAsync` to create the schema and `ReplaceServices` to register fakes. Needs a running container engine.
+It ships one empty test that passes, so the gate is green from the start; delete it with the first real test. Derive test classes from `ApiFixture`, override `PrepareDatabaseAsync` to create the schema and `ReplaceServices` to register fakes. Needs a running container engine.
 
 `--include-references false` matters: without it `dotnet sln add` fails when the API project is already in the solution.
 
@@ -105,6 +105,6 @@ dotnet sln add tests/Shop.Cli.Tests --include-references false
 |--------|---------|---------|
 | `--app` | required | Console app project in `src/` |
 
-It ships no test. Derive test classes from `ConsoleFixture` and call `RunAsync("arg", ...)`; it returns the exit code, stdout and stderr. Override `ReplaceServices` to register fakes. No database.
+It ships one empty test that passes; delete it with the first real test. Derive test classes from `ConsoleFixture` and call `RunAsync("arg", ...)`; it returns the exit code, stdout and stderr. Override `ReplaceServices` to register fakes. No database.
 
 Name it `<App>.Tests`: the app grants internals access to that name only.

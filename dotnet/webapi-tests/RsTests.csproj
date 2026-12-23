@@ -9,9 +9,11 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
     <!--#if (postgres) -->
     <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="Npgsql" />
     <!--#endif -->
     <!--#if (mssql) -->
     <PackageReference Include="Testcontainers.MsSql" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
     <!--#endif -->
   </ItemGroup>
 
