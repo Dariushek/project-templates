@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "dariuszek",
+  "classifications": ["Test"],
+  "identity": "RS.Templates.ConsoleTests",
+  "name": "RS console app tests",
+  "description": "Test project that runs the console app in-process through its command line and captures its output. Run it from the tests folder of a solution made with rs-base.",
+  "shortName": "rs-console-tests",
+  "sourceName": "RsTests",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "symbols": {
+    "app": {
+      "type": "parameter",
+      "datatype": "string",
+      "isRequired": true,
+      "replaces": "RsConsole",
+      "fileRename": "RsConsole",
+      "description": "Name of the console app project in src, such as Shop.Cli."
+    }
+  }
+}

@@ -11,13 +11,27 @@
 
   <ItemGroup>
     <!-- Web API, used by the rs-webapi template. -->
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Tests, used by the rs-tests template. -->
+    <!-- Console app, used by the rs-console template. System.CommandLine only with the cli option. -->
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Tests, used by the rs-webapi-tests and rs-console-tests templates. -->
     <PackageVersion Include="TUnit" Version="1.84.0" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Web API tests, used by the rs-webapi-tests template. -->
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Databases in containers, used by the rs-webapi-tests template. -->
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.16.0" />
     <PackageVersion Include="Testcontainers.MsSql" Version="4.16.0" />
   </ItemGroup>

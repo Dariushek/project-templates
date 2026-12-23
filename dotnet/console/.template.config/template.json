@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "dariuszek",
+  "classifications": ["Console"],
+  "identity": "RS.Templates.Console",
+  "name": "RS console app",
+  "description": "Console app on the generic host: configuration, logging to stderr, dependency injection, Ctrl+C and exit codes. Run it from the src folder of a solution made with rs-base.",
+  "shortName": "rs-console",
+  "sourceName": "RsConsole",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "symbols": {
+    "cli": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Parse arguments with System.CommandLine."
+    }
+  }
+}

@@ -2,10 +2,10 @@
   "$schema": "http://json.schemastore.org/template",
   "author": "dariuszek",
   "classifications": ["Test"],
-  "identity": "RS.Templates.Tests",
-  "name": "RS integration tests",
+  "identity": "RS.Templates.WebApiTests",
+  "name": "RS web API tests",
   "description": "Test project that runs the web API in-process against a database in a container, one database per test. Run it from the tests folder of a solution made with rs-base.",
-  "shortName": "rs-tests",
+  "shortName": "rs-webapi-tests",
   "sourceName": "RsTests",
   "preferNameDirectory": true,
   "tags": {

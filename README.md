@@ -5,7 +5,9 @@ Install once, and again after a change:
 ```
 dotnet new install dotnet/base --force
 dotnet new install dotnet/webapi --force
-dotnet new install dotnet/tests --force
+dotnet new install dotnet/webapi-tests --force
+dotnet new install dotnet/console --force
+dotnet new install dotnet/console-tests --force
 ```
 
 ## rs-base
@@ -52,12 +54,12 @@ Container image, no Dockerfile needed:
 dotnet publish src/Shop.Api -t:PublishContainer
 ```
 
-## rs-tests
+## rs-webapi-tests
 
 A test project for a web API: TUnit, the app in-process, the database in a container, one database per test. Run in `tests/`.
 
 ```
-dotnet new rs-tests -n Shop.Api.Tests --api Shop.Api
+dotnet new rs-webapi-tests -n Shop.Api.Tests --api Shop.Api
 dotnet sln add tests/Shop.Api.Tests --include-references false
 ```
 
@@ -70,3 +72,39 @@ dotnet sln add tests/Shop.Api.Tests --include-references false
 It ships no test. Derive test classes from `ApiFixture`, override `PrepareDatabaseAsync` to create the schema and `ReplaceServices` to register fakes. Needs a running container engine.
 
 `--include-references false` matters: without it `dotnet sln add` fails when the API project is already in the solution.
+
+## rs-console
+
+A console app on the generic host. Run in `src/`.
+
+```
+dotnet new rs-console -n Shop.Cli
+dotnet sln add src/Shop.Cli
+```
+
+| Option | Default | Meaning |
+|--------|---------|---------|
+| `--cli` | `false` | Parse arguments with System.CommandLine |
+
+- Configuration, logging, dependency injection. `appsettings.json` is read next to the executable, wherever it runs from.
+- Logs go to stderr; stdout is for results.
+- Work goes in `App.RunAsync`, which returns the exit code. Write through `ConsoleOutput`, never `Console`, so tests can capture it.
+- Exit codes: `0` success, `1` unhandled exception, logged; `130` Ctrl+C or SIGTERM.
+- Arguments go to `App`, not to configuration.
+
+## rs-console-tests
+
+A test project for a console app: TUnit, the app in-process through its command line, output captured. Run in `tests/`.
+
+```
+dotnet new rs-console-tests -n Shop.Cli.Tests --app Shop.Cli
+dotnet sln add tests/Shop.Cli.Tests --include-references false
+```
+
+| Option | Default | Meaning |
+|--------|---------|---------|
+| `--app` | required | Console app project in `src/` |
+
+It ships no test. Derive test classes from `ConsoleFixture` and call `RunAsync("arg", ...)`; it returns the exit code, stdout and stderr. Override `ReplaceServices` to register fakes. No database.
+
+Name it `<App>.Tests`: the app grants internals access to that name only.
